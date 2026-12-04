@@ -1,0 +1,124 @@
+{
+  "app_name": "PandaPausa",
+  "personality": "4 Tactile / Playful",
+  "personality_one_liner": "A friendly, reassuring utility that feels like a gentle nudge rather than a harsh penalty, turning device limits into a positive routine.",
+  "color": {
+    "surface": "#FFF9F5",
+    "onSurface": "#2D3142",
+    "surfaceSecondary": "#FFFFFF",
+    "onSurfaceSecondary": "#2D3142",
+    "surfaceTertiary": "#F0F4F8",
+    "onSurfaceTertiary": "#4F5D75",
+    "surfaceInverse": "#2D3142",
+    "onSurfaceInverse": "#FFFFFF",
+    "brand": "#FF8FAB",
+    "brandPrimary": "#FB6F92",
+    "onBrandPrimary": "#FFFFFF",
+    "brandSecondary": "#FFE5EC",
+    "onBrandSecondary": "#FB6F92",
+    "brandTertiary": "#FFC2D1",
+    "onBrandTertiary": "#2D3142",
+    "success": "#83C5BE",
+    "onSuccess": "#FFFFFF",
+    "warning": "#FFD166",
+    "onWarning": "#2D3142",
+    "error": "#E29578",
+    "onError": "#FFFFFF",
+    "info": "#8ECAE6",
+    "onInfo": "#2D3142",
+    "border": "#FFE5EC",
+    "borderStrong": "#FFC2D1",
+    "divider": "#F0F4F8",
+    "muted": "#8D99AE"
+  },
+  "typography": {
+    "displayFontFamily": "Fredoka",
+    "textFontFamily": "Nunito",
+    "scale": {
+      "sm": 12,
+      "base": 14,
+      "lg": 16,
+      "xl": 20,
+      "2xl": 24
+    }
+  },
+  "spacing": {
+    "rule": "Generous padding to create chunky, touchable areas. Avoid cramped elements.",
+    "xs": 4,
+    "sm": 8,
+    "md": 12,
+    "lg": 16,
+    "xl": 24,
+    "2xl": 32,
+    "3xl": 48
+  },
+  "radius_tokens": {
+    "sm": 6,
+    "md": 12,
+    "lg": 20,
+    "pill": 999
+  },
+  "shadow_tier": "2",
+  "navigation": "stack_only",
+  "icon_set": "Phosphor",
+  "glassmorphism": {
+    "enabled": "false",
+    "do's": [],
+    "dont's": [
+      "Do not use glassmorphism. Tactile personality relies on solid, chunky, card-based layering and strong color contrast."
+    ]
+  },
+  "platform_libraries": {
+    "glass": {
+      "ios": "expo-glass-effect",
+      "android": "expo-blur",
+      "low_end_android_fallback": "solid surfaceSecondary"
+    },
+    "image": "expo-image",
+    "blur": "expo-blur",
+    "bottom_sheet": "@gorhom/bottom-sheet",
+    "animation": "react-native-reanimated",
+    "gesture": "react-native-gesture-handler"
+  },
+  "screens": [
+    {
+      "name": "Setup",
+      "purpose": "Parent interface to configure timers, grant permissions, and activate the lock.",
+      "states": {
+        "loading": "Centered bouncing panda head indicator.",
+        "empty": "N/A - Setup screen is always populated with default timer values.",
+        "error": "Card displaying missing permissions with a 'Riprova' (Retry) button."
+      },
+      "layout": "1. Playful header with 'PandaPausa'.\n2. Scrollable content area: Two chunky slider/picker cards for 'Tempo Totale' (Total Time) and 'Avviso Panda' (Warning Time).\n3. A permission checklist card (Overlay, Device Admin, Notifications) with clear toggle/check icons.\n4. Sticky bottom CTA 'Attiva PandaPausa' pinned above the home indicator, inside a fixed container with a top fade-shadow."
+    },
+    {
+      "name": "Overlay",
+      "purpose": "The visual intervention on the child's screen when the warning timer triggers.",
+      "states": {
+        "loading": "N/A",
+        "empty": "N/A",
+        "error": "N/A"
+      },
+      "layout": "Full-screen native overlay. Darkened background (60% opacity). Center: A bouncing 3D cute panda. Above panda: A soft speech bubble 'È ora di fare una pausa.'. Below panda: A large, chunky 3D-style heart containing the live countdown timer."
+    }
+  ],
+  "images": {
+    "panda_face": {
+      "url": "https://images.unsplash.com/photo-1649011402555-50600801ceaa?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2MzR8MHwxfHNlYXJjaHwxfHxjdXRlJTIwM0QlMjBwYW5kYSUyMGNoYXJhY3RlciUyMHBpbmslMjBjaGVla3N8ZW58MHx8fHwxNzk2MzgyNzAxfDA&ixlib=rb-4.1.0&q=85",
+      "alt": "Cute pink and white panda face"
+    },
+    "heart_3d": {
+      "url": "https://images.unsplash.com/photo-1723401697770-a6693eb921a3?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2Nzd8MHwxfHNlYXJjaHwxfHxjdXRlJTIwaGVhcnQlMjBpY29uJTIwM2QlMjByZW5kZXJ8ZW58MHx8fHwxNzk2MzgyNzExfDA&ixlib=rb-4.1.0&q=85",
+      "alt": "3D red heart icon"
+    }
+  },
+  "instructions_to_main_agent": [
+    "Implement Android overlay permission (`SYSTEM_ALERT_WINDOW`) for the panda popup. This is critical for the app's core functionality.",
+    "Implement Device Admin permission to enforce the system screen lock when the timer hits zero.",
+    "The overlay must play a background jingle and voice ('è ora di fare una pausa') using `expo-av` when it appears.",
+    "Ensure the heart countdown updates in real-time on the overlay.",
+    "Require system biometric/PIN unlock to access the setup screen once the app is active, preventing the child from disabling it.",
+    "Use chunky, rounded UI components (shadow_tier 2, radius lg/pill) to maintain the Tactile/Playful personality. Avoid flat, corporate UI.",
+    "Keep the primary CTA sticky at the bottom of the setup screen."
+  ]
+}

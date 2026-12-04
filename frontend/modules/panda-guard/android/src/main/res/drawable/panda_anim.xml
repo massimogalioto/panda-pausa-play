@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animation-list xmlns:android="http://schemas.android.com/apk/res/android" android:oneshot="false">
+    <item android:drawable="@drawable/panda_00" android:duration="100" />
+    <item android:drawable="@drawable/panda_01" android:duration="100" />
+    <item android:drawable="@drawable/panda_02" android:duration="100" />
+    <item android:drawable="@drawable/panda_03" android:duration="100" />
+    <item android:drawable="@drawable/panda_04" android:duration="100" />
+    <item android:drawable="@drawable/panda_05" android:duration="100" />
+    <item android:drawable="@drawable/panda_06" android:duration="100" />
+    <item android:drawable="@drawable/panda_07" android:duration="100" />
+    <item android:drawable="@drawable/panda_08" android:duration="100" />
+    <item android:drawable="@drawable/panda_09" android:duration="100" />
+    <item android:drawable="@drawable/panda_10" android:duration="100" />
+    <item android:drawable="@drawable/panda_11" android:duration="100" />
+    <item android:drawable="@drawable/panda_12" android:duration="100" />
+    <item android:drawable="@drawable/panda_13" android:duration="100" />
+    <item android:drawable="@drawable/panda_14" android:duration="100" />
+    <item android:drawable="@drawable/panda_15" android:duration="100" />
+    <item android:drawable="@drawable/panda_16" android:duration="100" />
+    <item android:drawable="@drawable/panda_17" android:duration="100" />
+    <item android:drawable="@drawable/panda_18" android:duration="100" />
+    <item android:drawable="@drawable/panda_19" android:duration="100" />
+    <item android:drawable="@drawable/panda_20" android:duration="100" />
+    <item android:drawable="@drawable/panda_21" android:duration="100" />
+    <item android:drawable="@drawable/panda_22" android:duration="100" />
+    <item android:drawable="@drawable/panda_23" android:duration="100" />
+    <item android:drawable="@drawable/panda_24" android:duration="100" />
+    <item android:drawable="@drawable/panda_25" android:duration="100" />
+    <item android:drawable="@drawable/panda_26" android:duration="100" />
+    <item android:drawable="@drawable/panda_27" android:duration="100" />
+    <item android:drawable="@drawable/panda_28" android:duration="100" />
+    <item android:drawable="@drawable/panda_29" android:duration="100" />
+</animation-list>

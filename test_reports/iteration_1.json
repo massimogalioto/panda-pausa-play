@@ -1,0 +1,41 @@
+{
+  "summary": "Tested the frontend only, in the Expo web preview at 390x844 in DEMO mode (no native module). I ran every requested flow and all of them passed: demo banner, steppers (min 1, max 240, steps of 1 below 10 and 5 from 10 up, warn clamped to total), activation-summary, the 12s panda preview, activation with status Attivo, the countdown, the warning overlay and the toast, the parent panel open/close/stop, the 1-min run to the demo lock screen, unlock leaving the guard Spento, and timer values persisting after reload. There were no page errors. Remaining issues are design only: the panda overlay covers the parent controls, the toast covers the header, and several colour pairs fail WCAG contrast. Deprecated packages detected: none (expo-audio is used, not expo-av). I skipped the native Android parts and audio, as asked. I did not run the TTS playbook checks: the voice is a bundled mp3 and there is no TTS route.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Active guard screen (warning phase)", "issues": [
+        "The in-app panda-overlay (right side, bottom insets+96) sits on top of parent-unlock-button ('Sono il genitore') and the parent-panel buttons (stop-guard-button). Taps still go through because pointerEvents is none, but the parent controls are mostly hidden while the warning shows. Move the overlay or the controls, or reserve space for the overlay."
+      ]},
+      {"screen": "Active guard screen", "issues": [
+        "The toast is positioned absolutely at the top. It covers the header and the status-pill ('Attivo') for 3s right after activation."
+      ]},
+      {"screen": "Setup / global", "issues": [
+        "Contrast below WCAG AA: onBrandSecondary #FB6F92 on brandSecondary #FFE5EC is about 2.3:1. This affects the 'Prova il panda' and 'Sono il genitore' labels and the stepper icons.",
+        "White text on brandPrimary #FB6F92 is about 2.7:1. This affects the CTA 'Attiva PandaPausa', the heart timer digits and the toast.",
+        "muted #8D99AE on surface #FFF9F5 is about 2.8:1. This affects activation-summary (13px), the card hints and 'Lascia attivo'."
+      ]}
+    ],
+    "react_native_issues": []
+  },
+  "test_report_links": [],
+  "action_items": [
+    "Keep the in-app PandaOverlay from covering parent-unlock-button and parent-panel during the warning phase. Options: a different position, or extra bottom padding on the active ScrollView.",
+    "Offset the Toast below the header, or render it at the bottom, so it does not hide status-pill.",
+    "Darken brandPrimary/onBrandSecondary (for example #D6336C or darker) and muted (for example #5C677D) to reach 4.5:1 for small text.",
+    "Optional: warn == total is allowed (1 min / 1 min), so the panda appears as soon as the guard starts. Decide whether warn should be strictly less than total.",
+    "Optional: parentUnlock returns true when the device has no screen lock (SecurityLevel.NONE), so anyone can stop the guard. The UI does show the no-screen-lock-warning; confirm this is the intended behaviour."
+  ],
+  "critical_code_review_comments": [
+    "useGuard demo interval depends on previewSec, so it is recreated every second during a preview. If a preview runs while the guard is active, the countdown could drift slightly. Low impact.",
+    "Warn max is capped at min(60, total), not 240. This looks intentional; noting it against the spec.",
+    "index.tsx is 378 lines, which is OK. testIDs are present on all interactive elements."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "N/A", "frontend": "100% of requested flows (8/8)"},
+  "seed_data_creation": "None",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Web runs in DEMO mode (isNative=false). Values are stored in localStorage keys total_min / warn_min, and each browser_automation run starts with a fresh context (defaults 30/5). Stepping down from 30 to 1 takes 13 decrease taps. A 1-min demo run reaches demo-lock-screen after about 60s. parentUnlock auto-passes on web."
+}
